@@ -1,0 +1,162 @@
+[
+  {
+    "id": "ai-001-chenguanglukou", "title": "晨光路口", "creator": "云声AI实验室", "creation_type": "ai_generated", "generation_engine": "demo-music-model-v1", "language": "普通话", "region": "华语虚拟曲库", "release_year": 2026,
+    "genres": ["流行", "电子"], "moods": ["快乐", "励志"], "scenes": ["通勤", "运动"], "tempo": "明快", "energy": 82, "valence": 88, "popularity": 76, "vocal_style": "清亮女声", "duration_seconds": 196,
+    "topics": ["新开始", "城市", "希望"], "description": "适合早通勤的明亮电子流行歌。", "prompt_summary": "早晨城市、向前走、轻快鼓点，不模仿任何真实歌手", "asset_status": "metadata_only", "license_scope": "demo_only"
+  },
+  {
+    "id": "ai-002-chengshixideng", "title": "城市熄灯之后", "creator": "霓虹音序", "creation_type": "ai_generated", "generation_engine": "demo-music-model-v1", "language": "普通话", "region": "华语虚拟曲库", "release_year": 2026,
+    "genres": ["R&B", "流行"], "moods": ["宁静", "孤独"], "scenes": ["深夜", "睡前"], "tempo": "舒缓", "energy": 32, "valence": 42, "popularity": 68, "vocal_style": "温和男声", "duration_seconds": 224,
+    "topics": ["城市", "独处", "心事"], "description": "适合深夜独处的克制华语 R&B。", "prompt_summary": "深夜街灯、低密度编曲、温和合成声线，无真人声纹克隆", "asset_status": "metadata_only", "license_scope": "demo_only"
+  },
+  {
+    "id": "ai-003-nanfenglaixin", "title": "南风来信", "creator": "南风算法民谣", "creation_type": "ai_generated", "generation_engine": "demo-music-model-v1", "language": "普通话", "region": "华语虚拟曲库", "release_year": 2026,
+    "genres": ["民谣"], "moods": ["治愈", "温暖"], "scenes": ["旅行", "睡前"], "tempo": "舒缓", "energy": 35, "valence": 78, "popularity": 64, "vocal_style": "自然女声", "duration_seconds": 213,
+    "topics": ["家乡", "思念", "风"], "description": "木吉他为主的温暖 AI 原创民谣。", "prompt_summary": "南方晚风、家书、木吉他，使用通用原创声线", "asset_status": "metadata_only", "license_scope": "demo_only"
+  },
+  {
+    "id": "ai-004-yueguangmanban", "title": "月光慢半拍", "creator": "月面收音机", "creation_type": "ai_generated", "generation_engine": "demo-music-model-v1", "language": "普通话", "region": "华语虚拟曲库", "release_year": 2026,
+    "genres": ["流行", "电子"], "moods": ["浪漫", "宁静"], "scenes": ["约会", "睡前"], "tempo": "舒缓", "energy": 40, "valence": 72, "popularity": 71, "vocal_style": "柔和女声", "duration_seconds": 205,
+    "topics": ["月光", "爱情", "陪伴"], "description": "有星空氛围的舒缓电子情歌。", "prompt_summary": "月光、慢拍电子、克制的爱意，无特定艺人参考", "asset_status": "metadata_only", "license_scope": "demo_only"
+  },
+  {
+    "id": "ai-005-paoxianglantian", "title": "跑向蓝天线", "creator": "纸飞机AI乐队", "creation_type": "ai_generated", "generation_engine": "demo-music-model-v1", "language": "普通话", "region": "华语虚拟曲库", "release_year": 2026,
+    "genres": ["摇滚", "流行"], "moods": ["励志", "热血", "自由"], "scenes": ["运动", "开车"], "tempo": "明快", "energy": 94, "valence": 84, "popularity": 79, "vocal_style": "合成合唱", "duration_seconds": 232,
+    "topics": ["梦想", "坚持", "公路"], "description": "高能量的 AI 原创华语流行摇滚。", "prompt_summary": "公路、蓝天、团体合唱、原创吉他动机，不模仿现有乐队", "asset_status": "metadata_only", "license_scope": "demo_only"
+  },
+  {
+    "id": "ai-006-yutianbianli", "title": "雨天便利店", "creator": "雾港声场", "creation_type": "ai_generated", "generation_engine": "demo-music-model-v1", "language": "普通话", "region": "华语虚拟曲库", "release_year": 2026,
+    "genres": ["流行", "R&B"], "moods": ["伤感", "宁静"], "scenes": ["下雨天", "深夜"], "tempo": "舒缓", "energy": 29, "valence": 28, "popularity": 66, "vocal_style": "气声男声", "duration_seconds": 218,
+    "topics": ["错过", "城市", "回忆"], "description": "以雨夜便利店为画面的伤感 AI 原创。", "prompt_summary": "雨声、便利店灯光、稀疏鼓点，不使用真人声纹", "asset_status": "metadata_only", "license_scope": "demo_only"
+  },
+  {
+    "id": "ai-007-xiangsuqinglang", "title": "像素晴朗", "creator": "像素浪潮", "creation_type": "ai_generated", "generation_engine": "demo-music-model-v1", "language": "普通话", "region": "华语虚拟曲库", "release_year": 2026,
+    "genres": ["电子", "舞曲"], "moods": ["快乐", "轻松"], "scenes": ["聚会", "运动"], "tempo": "明快", "energy": 91, "valence": 94, "popularity": 74, "vocal_style": "清爽男声", "duration_seconds": 184,
+    "topics": ["游戏", "友情", "快乐"], "description": "有像素游戏质感的快乐华语电子舞曲。", "prompt_summary": "8-bit 音色、夏日友情、快节奏，原创合成人声", "asset_status": "metadata_only", "license_scope": "demo_only"
+  },
+  {
+    "id": "ai-008-haibianwudian", "title": "海边五点半", "creator": "青屿合成声工坊", "creation_type": "ai_generated", "generation_engine": "demo-music-model-v1", "language": "普通话", "region": "华语虚拟曲库", "release_year": 2026,
+    "genres": ["民谣", "流行"], "moods": ["治愈", "自由"], "scenes": ["旅行", "开车"], "tempo": "中速", "energy": 59, "valence": 86, "popularity": 72, "vocal_style": "中性声线", "duration_seconds": 209,
+    "topics": ["海边", "旅行", "自由"], "description": "具有日出海风感的 AI 原创旅行歌。", "prompt_summary": "海边日出、木吉他与轻鼓、中性原创声线", "asset_status": "metadata_only", "license_scope": "demo_only"
+  },
+  {
+    "id": "ai-009-buxiangjiaban", "title": "今天不想加班", "creator": "像素浪潮", "creation_type": "ai_generated", "generation_engine": "demo-music-model-v1", "language": "普通话", "region": "华语虚拟曲库", "release_year": 2026,
+    "genres": ["流行", "电子"], "moods": ["快乐", "搞怪"], "scenes": ["通勤", "工作", "聚会"], "tempo": "明快", "energy": 86, "valence": 91, "popularity": 81, "vocal_style": "俏皮女声", "duration_seconds": 176,
+    "topics": ["上班", "生活", "解压"], "description": "用幽默解压的 AI 原创职场快歌。", "prompt_summary": "职场吐槽、跳跃合成器、轻喜剧气质，无明星模仿", "asset_status": "metadata_only", "license_scope": "demo_only"
+  },
+  {
+    "id": "ai-010-yongqidaxiao", "title": "勇气的大小", "creator": "云声AI实验室", "creation_type": "ai_generated", "generation_engine": "demo-music-model-v1", "language": "普通话", "region": "华语虚拟曲库", "release_year": 2026,
+    "genres": ["流行"], "moods": ["励志", "温暖"], "scenes": ["工作", "亲子"], "tempo": "中速", "energy": 67, "valence": 83, "popularity": 70, "vocal_style": "温暖女声", "duration_seconds": 203,
+    "topics": ["勇气", "成长", "自信"], "description": "讲述小步前进的温暖华语 AI 歌曲。", "prompt_summary": "小勇气、钢琴与弦乐、渐进编曲，通用原创声线", "asset_status": "metadata_only", "license_scope": "demo_only"
+  },
+  {
+    "id": "ai-011-fengjingchuang", "title": "把风景装进车窗", "creator": "纸飞机AI乐队", "creation_type": "ai_generated", "generation_engine": "demo-music-model-v1", "language": "普通话", "region": "华语虚拟曲库", "release_year": 2026,
+    "genres": ["摇滚", "民谣"], "moods": ["自由", "快乐"], "scenes": ["开车", "旅行"], "tempo": "中速", "energy": 76, "valence": 89, "popularity": 73, "vocal_style": "明亮男声", "duration_seconds": 229,
+    "topics": ["公路", "旅行", "友情"], "description": "为自驾和旅途设计的轻摇滚 AI 原创。", "prompt_summary": "长途自驾、吉他扫弦、开阔副歌，不参考真实乐队", "asset_status": "metadata_only", "license_scope": "demo_only"
+  },
+  {
+    "id": "ai-012-zhijinhuoche", "title": "纸巾小火车", "creator": "南风算法民谣", "creation_type": "ai_generated", "generation_engine": "demo-music-model-v1", "language": "普通话", "region": "华语虚拟曲库", "release_year": 2026,
+    "genres": ["民谣"], "moods": ["温暖", "宁静"], "scenes": ["亲子", "睡前"], "tempo": "舒缓", "energy": 30, "valence": 87, "popularity": 58, "vocal_style": "柔和合唱", "duration_seconds": 171,
+    "topics": ["亲子", "想象", "陪伴"], "description": "温和、简单的亲子向 AI 原创歌曲。", "prompt_summary": "纸巾变成小火车的想象故事，原创非真人合成声线", "asset_status": "metadata_only", "license_scope": "demo_only"
+  },
+  {
+    "id": "ai-013-honglvdeng", "title": "红绿灯的间奏", "creator": "霓虹音序", "creation_type": "ai_generated", "generation_engine": "demo-music-model-v1", "language": "普通话", "region": "华语虚拟曲库", "release_year": 2026,
+    "genres": ["R&B", "电子"], "moods": ["轻松", "浪漫"], "scenes": ["通勤", "约会"], "tempo": "中速", "energy": 55, "valence": 74, "popularity": 69, "vocal_style": "中性声线", "duration_seconds": 201,
+    "topics": ["城市", "邂逅", "节奏"], "description": "有城市律动的轻松华语 AI R&B。", "prompt_summary": "路口邂逅、切分节拍、柔和合成声线，无艺人指向", "asset_status": "metadata_only", "license_scope": "demo_only"
+  },
+  {
+    "id": "ai-014-wanshuimian", "title": "晚安水面", "creator": "青屿合成声工坊", "creation_type": "ai_generated", "generation_engine": "demo-music-model-v1", "language": "普通话", "region": "华语虚拟曲库", "release_year": 2026,
+    "genres": ["流行", "民谣"], "moods": ["宁静", "治愈"], "scenes": ["睡前", "学习"], "tempo": "舒缓", "energy": 22, "valence": 68, "popularity": 63, "vocal_style": "轻柔女声", "duration_seconds": 238,
+    "topics": ["晚安", "水面", "放松"], "description": "低能量、适合睡前的华语 AI 原创。", "prompt_summary": "平静水面、轻钢琴、低动态人声，不克隆真人", "asset_status": "metadata_only", "license_scope": "demo_only"
+  },
+  {
+    "id": "ai-015-xinxiweidu", "title": "信息未读", "creator": "雾港声场", "creation_type": "ai_generated", "generation_engine": "demo-music-model-v1", "language": "普通话", "region": "华语虚拟曲库", "release_year": 2026,
+    "genres": ["流行", "R&B"], "moods": ["伤感", "孤独"], "scenes": ["深夜", "下雨天"], "tempo": "舒缓", "energy": 36, "valence": 21, "popularity": 77, "vocal_style": "气声女声", "duration_seconds": 215,
+    "topics": ["错过", "消息", "告别"], "description": "以未读消息为意象的伤感 AI 情歌。", "prompt_summary": "手机屏幕、没有回复、少量电子音色，非真人模仿", "asset_status": "metadata_only", "license_scope": "demo_only"
+  },
+  {
+    "id": "ai-016-xingqiliu", "title": "星期六的重力", "creator": "月面收音机", "creation_type": "ai_generated", "generation_engine": "demo-music-model-v1", "language": "普通话", "region": "华语虚拟曲库", "release_year": 2026,
+    "genres": ["电子", "舞曲"], "moods": ["快乐", "浪漫"], "scenes": ["聚会", "约会"], "tempo": "明快", "energy": 89, "valence": 90, "popularity": 78, "vocal_style": "明亮女声", "duration_seconds": 188,
+    "topics": ["周末", "恋爱", "舞蹈"], "description": "周末氛围的明快华语 AI 舞曲。", "prompt_summary": "周末约会、太空比喻、高亮合成器，原创虚拟声线", "asset_status": "metadata_only", "license_scope": "demo_only"
+  },
+  {
+    "id": "ai-017-xiaoshenghuo", "title": "小生活发光", "creator": "云声AI实验室", "creation_type": "ai_generated", "generation_engine": "demo-music-model-v1", "language": "普通话", "region": "华语虚拟曲库", "release_year": 2026,
+    "genres": ["流行"], "moods": ["治愈", "快乐", "温暖"], "scenes": ["通勤", "家庭"], "tempo": "中速", "energy": 61, "valence": 93, "popularity": 75, "vocal_style": "清亮女声", "duration_seconds": 192,
+    "topics": ["生活", "家庭", "幸福"], "description": "记录普通快乐的治愈系 AI 原创。", "prompt_summary": "早餐、晒衣服、街角花店等日常画面，无明星音色", "asset_status": "metadata_only", "license_scope": "demo_only"
+  },
+  {
+    "id": "ai-018-pengyouditu", "title": "朋友地图", "creator": "纸飞机AI乐队", "creation_type": "ai_generated", "generation_engine": "demo-music-model-v1", "language": "普通话", "region": "华语虚拟曲库", "release_year": 2026,
+    "genres": ["摇滚", "流行"], "moods": ["快乐", "怀旧"], "scenes": ["聚会", "旅行"], "tempo": "明快", "energy": 88, "valence": 91, "popularity": 67, "vocal_style": "合成合唱", "duration_seconds": 221,
+    "topics": ["友情", "青春", "旅行"], "description": "适合朋友聚会的高能量 AI 合唱歌。", "prompt_summary": "朋友各自生活又在地图重逢，原创虚拟群像声线", "asset_status": "metadata_only", "license_scope": "demo_only"
+  },
+  {
+    "id": "ai-019-shangxiaoban", "title": "上下班星球", "creator": "像素浪潮", "creation_type": "ai_generated", "generation_engine": "demo-music-model-v1", "language": "普通话", "region": "华语虚拟曲库", "release_year": 2026,
+    "genres": ["电子", "流行"], "moods": ["轻松", "搞怪"], "scenes": ["通勤", "工作"], "tempo": "中速", "energy": 64, "valence": 82, "popularity": 62, "vocal_style": "俏皮男声", "duration_seconds": 181,
+    "topics": ["职场", "通勤", "幽默"], "description": "把通勤比作星际旅行的轻喜剧 AI 歌曲。", "prompt_summary": "地铁与宇宙飞船的幽默比喻，通用虚拟声线", "asset_status": "metadata_only", "license_scope": "demo_only"
+  },
+  {
+    "id": "ai-020-guduwendu", "title": "孤独的温度", "creator": "雾港声场", "creation_type": "ai_generated", "generation_engine": "demo-music-model-v1", "language": "普通话", "region": "华语虚拟曲库", "release_year": 2026,
+    "genres": ["流行", "R&B"], "moods": ["孤独", "治愈"], "scenes": ["深夜", "睡前"], "tempo": "舒缓", "energy": 27, "valence": 50, "popularity": 65, "vocal_style": "温和男声", "duration_seconds": 233,
+    "topics": ["独处", "自我", "治愈"], "description": "不回避孤独、但给人安定感的 AI 原创。", "prompt_summary": "孤独不等于悲伤、低频钢琴、原创合成声线", "asset_status": "metadata_only", "license_scope": "demo_only"
+  },
+  {
+    "id": "ai-021-chuntianxiecheng", "title": "春天写成的信", "creator": "南风算法民谣", "creation_type": "ai_generated", "generation_engine": "demo-music-model-v1", "language": "普通话", "region": "华语虚拟曲库", "release_year": 2026,
+    "genres": ["民谣", "流行"], "moods": ["浪漫", "温暖"], "scenes": ["约会", "旅行"], "tempo": "中速", "energy": 52, "valence": 88, "popularity": 69, "vocal_style": "自然女声", "duration_seconds": 207,
+    "topics": ["春天", "爱情", "期待"], "description": "清新、适合春日出行的 AI 原创民谣。", "prompt_summary": "春日信纸、吉他分解和弦、原创女声，无艺人模仿", "asset_status": "metadata_only", "license_scope": "demo_only"
+  },
+  {
+    "id": "ai-022-shandianxinxin", "title": "闪电心情", "creator": "月面收音机", "creation_type": "ai_generated", "generation_engine": "demo-music-model-v1", "language": "普通话", "region": "华语虚拟曲库", "release_year": 2026,
+    "genres": ["电子", "舞曲"], "moods": ["快乐", "热血"], "scenes": ["运动", "聚会"], "tempo": "明快", "energy": 97, "valence": 91, "popularity": 80, "vocal_style": "力量女声", "duration_seconds": 179,
+    "topics": ["能量", "自信", "舞蹈"], "description": "适合高强度运动和热场的 AI 舞曲。", "prompt_summary": "高 BPM、电流音色、自信副歌，不复制任何真人音色", "asset_status": "metadata_only", "license_scope": "demo_only"
+  },
+  {
+    "id": "ai-023-huidaojintian", "title": "回到今天", "creator": "青屿合成声工坊", "creation_type": "ai_generated", "generation_engine": "demo-music-model-v1", "language": "普通话", "region": "华语虚拟曲库", "release_year": 2026,
+    "genres": ["流行"], "moods": ["怀旧", "治愈"], "scenes": ["通勤", "深夜"], "tempo": "中速", "energy": 49, "valence": 61, "popularity": 61, "vocal_style": "中性声线", "duration_seconds": 217,
+    "topics": ["时间", "成长", "和解"], "description": "从怀旧回到当下的治愈系 AI 流行歌。", "prompt_summary": "旧照片、时间感、克制编曲，中性虚拟声线", "asset_status": "metadata_only", "license_scope": "demo_only"
+  },
+  {
+    "id": "ai-024-yunshangditie", "title": "云上地铁", "creator": "霓虹音序", "creation_type": "ai_generated", "generation_engine": "demo-music-model-v1", "language": "普通话", "region": "华语虚拟曲库", "release_year": 2026,
+    "genres": ["电子", "流行"], "moods": ["自由", "轻松"], "scenes": ["通勤", "旅行"], "tempo": "中速", "energy": 63, "valence": 80, "popularity": 70, "vocal_style": "清爽男声", "duration_seconds": 198,
+    "topics": ["城市", "想象", "旅行"], "description": "把日常通勤变成云端旅行的 AI 流行曲。", "prompt_summary": "地铁穿过云层的想象画面，电子流行，通用虚拟声线", "asset_status": "metadata_only", "license_scope": "demo_only"
+  },
+  {
+    "id": "ai-025-haofengshou", "title": "好风收藏家", "creator": "南风算法民谣", "creation_type": "ai_generated", "generation_engine": "demo-music-model-v1", "language": "普通话", "region": "华语虚拟曲库", "release_year": 2026,
+    "genres": ["民谣"], "moods": ["治愈", "自由", "快乐"], "scenes": ["旅行", "开车"], "tempo": "中速", "energy": 57, "valence": 92, "popularity": 55, "vocal_style": "自然男声", "duration_seconds": 211,
+    "topics": ["风", "旅行", "收藏"], "description": "适合想发现小众 AI 民谣时的轻松作品。", "prompt_summary": "收集不同城市的风、木吉他与口琴，非艺人仿声", "asset_status": "metadata_only", "license_scope": "demo_only"
+  },
+  {
+    "id": "ai-026-mengxiangzhongli", "title": "梦想没有重力", "creator": "纸飞机AI乐队", "creation_type": "ai_generated", "generation_engine": "demo-music-model-v1", "language": "普通话", "region": "华语虚拟曲库", "release_year": 2026,
+    "genres": ["摇滚", "流行"], "moods": ["励志", "自由"], "scenes": ["运动", "工作"], "tempo": "明快", "energy": 92, "valence": 86, "popularity": 82, "vocal_style": "合成合唱", "duration_seconds": 236,
+    "topics": ["梦想", "突破", "未来"], "description": "适合挑战前听的励志 AI 流行摇滚。", "prompt_summary": "梦想脱离重力、渐进吉他和群唱，原创虚拟乐队", "asset_status": "metadata_only", "license_scope": "demo_only"
+  },
+  {
+    "id": "ai-027-gangwanhuida", "title": "港湾还在回答", "creator": "雾港声场", "creation_type": "ai_generated", "generation_engine": "demo-music-model-v1", "language": "粤语", "region": "华语虚拟曲库", "release_year": 2026,
+    "genres": ["流行"], "moods": ["怀旧", "宁静"], "scenes": ["深夜", "下雨天"], "tempo": "舒缓", "energy": 31, "valence": 45, "popularity": 57, "vocal_style": "温和粤语男声", "duration_seconds": 226,
+    "topics": ["港湾", "回忆", "归来"], "description": "较小众的粤语 AI 原创慢歌。", "prompt_summary": "雨后港湾、归来主题、原创粤语虚拟声线，不仿真人", "asset_status": "metadata_only", "license_scope": "demo_only"
+  },
+  {
+    "id": "ai-028-kafeiwendu", "title": "咖啡的第三种温度", "creator": "青屿合成声工坊", "creation_type": "ai_generated", "generation_engine": "demo-music-model-v1", "language": "普通话", "region": "华语虚拟曲库", "release_year": 2026,
+    "genres": ["R&B", "流行"], "moods": ["轻松", "温暖"], "scenes": ["工作", "学习", "约会"], "tempo": "中速", "energy": 46, "valence": 79, "popularity": 60, "vocal_style": "中性声线", "duration_seconds": 204,
+    "topics": ["咖啡", "日常", "陪伴"], "description": "适合办公和咖啡店的轻松 AI R&B。", "prompt_summary": "咖啡店背景、不打扰专注的律动、原创中性声线", "asset_status": "metadata_only", "license_scope": "demo_only"
+  },
+  {
+    "id": "ai-029-zhongqiuyi", "title": "重启星期一", "creator": "像素浪潮", "creation_type": "ai_generated", "generation_engine": "demo-music-model-v1", "language": "普通话", "region": "华语虚拟曲库", "release_year": 2026,
+    "genres": ["电子", "流行"], "moods": ["励志", "快乐"], "scenes": ["通勤", "工作", "运动"], "tempo": "明快", "energy": 85, "valence": 87, "popularity": 75, "vocal_style": "明亮男声", "duration_seconds": 187,
+    "topics": ["重启", "工作", "自信"], "description": "给周一充电的明快 AI 电子流行歌。", "prompt_summary": "周一重启、数码音效、向上副歌，无现实明星声纹", "asset_status": "metadata_only", "license_scope": "demo_only"
+  },
+  {
+    "id": "ai-030-lixiangxiao", "title": "理想从小声开始", "creator": "云声AI实验室", "creation_type": "ai_generated", "generation_engine": "demo-music-model-v1", "language": "普通话", "region": "华语虚拟曲库", "release_year": 2026,
+    "genres": ["流行", "民谣"], "moods": ["励志", "治愈"], "scenes": ["工作", "深夜"], "tempo": "中速", "energy": 58, "valence": 74, "popularity": 59, "vocal_style": "温暖男声", "duration_seconds": 219,
+    "topics": ["理想", "坚持", "成长"], "description": "不喧哗、但有持续力量的 AI 励志歌。", "prompt_summary": "小声坚持、渐进鼓组、民谣流行，原创虚拟声线", "asset_status": "metadata_only", "license_scope": "demo_only"
+  },
+  {
+    "id": "ai-031-lanseyouting", "title": "蓝色游停", "creator": "月面收音机", "creation_type": "ai_generated", "generation_engine": "demo-music-model-v1", "language": "普通话", "region": "华语虚拟曲库", "release_year": 2026,
+    "genres": ["电子", "流行"], "moods": ["宁静", "空灵"], "scenes": ["学习", "睡前"], "tempo": "舒缓", "energy": 24, "valence": 60, "popularity": 54, "vocal_style": "空灵女声", "duration_seconds": 242,
+    "topics": ["梦境", "海洋", "休息"], "description": "适合专注与休息的低密度 AI 电子歌。", "prompt_summary": "蓝色梦境、长音垫、少量中文人声，无真人模仿", "asset_status": "metadata_only", "license_scope": "demo_only"
+  },
+  {
+    "id": "ai-032-gushidaojia", "title": "故事会自己到家", "creator": "南风算法民谣", "creation_type": "ai_generated", "generation_engine": "demo-music-model-v1", "language": "普通话", "region": "华语虚拟曲库", "release_year": 2026,
+    "genres": ["民谣"], "moods": ["温暖", "怀旧", "治愈"], "scenes": ["开车", "旅行", "家庭"], "tempo": "中速", "energy": 51, "valence": 81, "popularity": 63, "vocal_style": "自然男声", "duration_seconds": 227,
+    "topics": ["家乡", "故事", "归途"], "description": "适合归途和家庭场景的温暖 AI 民谣。", "prompt_summary": "归途、家乡灯光、木吉他，原创通用男声", "asset_status": "metadata_only", "license_scope": "demo_only"
+  }
+]

@@ -1,0 +1,779 @@
+openapi: 3.0.3
+info:
+  title: AI Music Library Agent API
+  version: 0.11.0
+  description: 严格匹配 AI 原创歌曲；Agent 模式接收自然语言并在服务内部推理，工具模式只执行外部智能体生成的结构化 Function Call。直接上传入库只接收二进制音频和调用方元数据，不调用模型。
+servers:
+  - url: http://127.0.0.1:8080
+paths:
+  /demo:
+    get:
+      summary: Agent / 工具双模式 Web Demo
+      description: 返回浏览器测试页面；实际对话请求仍需要 Agent API Key。
+      responses:
+        "200": {description: Web Demo HTML}
+  /demo/function-tool.json:
+    get:
+      summary: recommend_music Function Tool Schema
+      description: Agent 模式内部模型使用该定义；工具模式由外部智能体平台配置同一份定义。
+      responses:
+        "200": {description: OpenAI 兼容 Function Tool JSON}
+  /health:
+    get:
+      summary: 健康检查
+      responses:
+        "200":
+          description: OK
+  /v1/categories:
+    get:
+      summary: 获取可用分类
+      security:
+        - bearerAuth: []
+      parameters:
+        - {name: include_demo, in: query, schema: {type: boolean, default: false}}
+      responses:
+        "200":
+          description: 分类枚举
+  /v1/songs:
+    get:
+      summary: 搜索 AI 原创歌曲
+      security:
+        - bearerAuth: []
+      parameters:
+        - {name: q, in: query, schema: {type: string}}
+        - {name: title, in: query, schema: {type: string}}
+        - {name: artist, in: query, schema: {type: string}}
+        - {name: type, in: query, schema: {type: string}}
+        - {name: language, in: query, schema: {type: string}}
+        - {name: genre, in: query, schema: {type: string}}
+        - {name: mood, in: query, schema: {type: string}}
+        - {name: scene, in: query, schema: {type: string}}
+        - {name: creator, in: query, schema: {type: string}}
+        - {name: vocal_gender, in: query, schema: {type: string}}
+        - {name: vocal_style, in: query, schema: {type: string}}
+        - {name: tempo, in: query, schema: {type: string}}
+        - {name: era, in: query, schema: {type: string}}
+        - {name: region, in: query, schema: {type: string}}
+        - {name: topic, in: query, schema: {type: string}}
+        - {name: generation_engine, in: query, schema: {type: string}}
+        - {name: creation_type, in: query, schema: {type: string}}
+        - {name: asset_status, in: query, schema: {type: string}}
+        - {name: usage_scope, in: query, schema: {type: string}}
+        - {name: duration_min, in: query, schema: {type: number}}
+        - {name: duration_max, in: query, schema: {type: number}}
+        - {name: energy_min, in: query, schema: {type: number}}
+        - {name: energy_max, in: query, schema: {type: number}}
+        - {name: valence_min, in: query, schema: {type: number}}
+        - {name: valence_max, in: query, schema: {type: number}}
+        - {name: popularity_min, in: query, schema: {type: number}}
+        - {name: popularity_max, in: query, schema: {type: number}}
+        - {name: release_year_min, in: query, schema: {type: number}}
+        - {name: release_year_max, in: query, schema: {type: number}}
+        - {name: limit, in: query, schema: {type: integer, minimum: 1, maximum: 100, default: 20}}
+        - {name: include_demo, in: query, schema: {type: boolean, default: false}}
+      responses:
+        "200":
+          description: 歌曲列表
+    post:
+      summary: 添加开发者自定义 AI 原创歌曲
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CustomSongRequest"
+      responses:
+        "201": {description: 已持久化添加}
+        "400": {description: 字段、分类、语种、演唱类型、URL 或权利确认无效}
+        "409": {description: 歌曲 id 已存在}
+  /v1/songs/upload:
+    post:
+      summary: 上传一首音乐并直接入库
+      description: 单次提交二进制音频和调用方已确认的元数据。服务只探测真实时长、归一化并校验，不调用 LLM 或音乐分类模型。不支持 Base64 JSON；已有公网音频 URL 时使用 POST /v1/songs。
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              required: [audio, metadata]
+              properties:
+                audio:
+                  type: string
+                  format: binary
+                  description: MP3、WAV、M4A、AAC、FLAC 或 OGG，最大 64 MB
+                metadata:
+                  $ref: "#/components/schemas/DirectUploadMetadata"
+            encoding:
+              metadata:
+                contentType: application/json
+      responses:
+        "201": {description: 音频和元数据已原子写入正式曲库}
+        "400": {description: 音频、multipart 或元数据无效}
+        "401": {description: Agent API Key 无效}
+        "409": {description: 歌曲 id 已存在}
+  /v1/songs/{song_id}:
+    get:
+      summary: 获取单曲元数据
+      security:
+        - bearerAuth: []
+      parameters:
+        - {name: song_id, in: path, required: true, schema: {type: string}}
+      responses:
+        "200": {description: 歌曲详情}
+        "404": {description: 不存在}
+  /v1/admissions/schema:
+    get:
+      summary: 获取批量审核入库能力和字段边界
+      deprecated: true
+      security:
+        - bearerAuth: []
+      responses:
+        "200": {description: 批次限制、AI 候选字段、人工确认字段和枚举}
+  /v1/admissions/batches:
+    post:
+      summary: 批量上传音乐并异步生成入库草稿
+      deprecated: true
+      description: 上传后不会直接进入正式曲库；后台以单并发运行 Essentia，并可选调用模型补充候选标签。人工只需确认歌名、主类型、语种和演唱类型；其余标签可选。
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              required: [files, options]
+              properties:
+                files:
+                  type: array
+                  maxItems: 20
+                  items: {type: string, format: binary}
+                options:
+                  type: string
+                  description: JSON 字符串，包含 initial_metadata、use_ai、use_server_default 和可选 model_config
+      responses:
+        "202": {description: 草稿批次已创建，状态为 queued}
+        "400": {description: 文件、数量、大小、options 或模型配置无效}
+        "401": {description: Agent API Key 无效}
+  /v1/admissions/batches/{batch_id}:
+    get:
+      summary: 查询异步分析、候选元数据和校验状态
+      deprecated: true
+      security:
+        - bearerAuth: []
+      parameters:
+        - {name: batch_id, in: path, required: true, schema: {type: string}}
+      responses:
+        "200": {description: 批次和逐首草稿}
+        "404": {description: 批次不存在}
+  /v1/admissions/batches/{batch_id}/tracks/{track_id}:
+    patch:
+      summary: 修改并人工确认单首歌曲候选元数据
+      deprecated: true
+      security:
+        - bearerAuth: []
+      parameters:
+        - {name: batch_id, in: path, required: true, schema: {type: string}}
+        - {name: track_id, in: path, required: true, schema: {type: string}}
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [metadata]
+              properties:
+                metadata: {$ref: "#/components/schemas/AdmissionMetadata"}
+      responses:
+        "200": {description: 已更新草稿；被修改字段的来源变为 user_review}
+        "400": {description: 字段类型或值无效}
+        "404": {description: 批次或草稿不存在}
+        "409": {description: 已正式入库，不能继续修改}
+  /v1/admissions/batches/{batch_id}/validate:
+    post:
+      summary: 校验整批或指定歌曲草稿，不写入正式曲库
+      deprecated: true
+      security:
+        - bearerAuth: []
+      parameters:
+        - {name: batch_id, in: path, required: true, schema: {type: string}}
+      requestBody:
+        content:
+          application/json:
+            schema: {$ref: "#/components/schemas/AdmissionSelection"}
+      responses:
+        "200": {description: 返回每首歌的 validation.valid、errors 和 warnings}
+        "409": {description: 音频仍在分析}
+  /v1/admissions/batches/{batch_id}/confirm:
+    post:
+      summary: 人工确认并原子写入正式运行时曲库
+      deprecated: true
+      description: 任一所选歌曲分析或校验失败时，本次批量确认不写入任何歌曲。
+      security:
+        - bearerAuth: []
+      parameters:
+        - {name: batch_id, in: path, required: true, schema: {type: string}}
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: "#/components/schemas/AdmissionSelection"
+                - type: object
+                  required: [confirmation]
+                  properties:
+                    confirmation:
+                      type: object
+                      required: [ai_original, metadata_reviewed, rights_confirmed, usage_scope]
+                      properties:
+                        ai_original: {type: boolean, enum: [true]}
+                        metadata_reviewed: {type: boolean, enum: [true]}
+                        rights_confirmed: {type: boolean, enum: [true]}
+                        usage_scope: {type: string, enum: [noncommercial, commercial]}
+      responses:
+        "200": {description: 所选歌曲已正式入库并立即可检索、推荐和播放}
+        "400": {description: 音频分析、元数据或人工确认未通过}
+        "409": {description: 歌曲 ID 或运行时音频文件冲突}
+  /v1/audio/{song_id}:
+    get:
+      summary: 播放或下载已入库的本地音频
+      security:
+        - bearerAuth: []
+      parameters:
+        - {name: song_id, in: path, required: true, schema: {type: string}}
+        - {name: Range, in: header, required: false, schema: {type: string}, example: "bytes=0-1023"}
+      responses:
+        "200": {description: 完整音频}
+        "206": {description: 音频分段，用于流式播放}
+        "404": {description: 歌曲或本地音频不存在}
+        "416": {description: Range 无效}
+  /v1/public/audio/{song_id}:
+    get:
+      summary: 使用短期签名地址播放本地音频
+      description: 该地址由硬件 Function Call 响应生成，无需在播放器 URL 中暴露 API Key。
+      parameters:
+        - {name: song_id, in: path, required: true, schema: {type: string}}
+        - {name: expires, in: query, required: true, schema: {type: integer}}
+        - {name: signature, in: query, required: true, schema: {type: string}}
+        - {name: Range, in: header, required: false, schema: {type: string}, example: "bytes=0-1023"}
+      responses:
+        "200": {description: 完整音频}
+        "206": {description: 音频分段，用于流式播放}
+        "403": {description: 签名无效或地址过期}
+        "404": {description: 歌曲或本地音频不存在}
+  /v1/recommend:
+    post:
+      summary: 根据用户原话推荐 AI 原创歌曲
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/RecommendationRequest"
+      responses:
+        "200": {description: 严格匹配结果；无符合歌曲时 status=no_match 且 recommendations 为空}
+        "400": {description: 参数错误}
+  /v1/function/recommend_music:
+    post:
+      summary: 工具模式结构化 Function Call 查询接口
+      description: 只接受外部智能体已生成的一层分组 MusicIntent；必须条件放 requirements，排除条件放 exclusions，软偏好放 preferences。服务端不调用任何模型。session_id 可在 JSON 或 X-Session-ID 中提供；首次不传时服务自动生成并返回。
+      security:
+        - bearerAuth: []
+      parameters:
+        - {name: X-Session-ID, in: header, required: false, schema: {type: string}, description: 可选会话 ID；JSON 中的 session_id 优先}
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/FunctionCallRequest"
+      responses:
+        "200":
+          description: 精简播放指令或无匹配结果
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HardwareFunctionResponse"
+        "400": {description: 结构化参数无效、必填字段缺失或 session_id 使用了歌曲 id}
+        "401": {description: API Key 无效}
+  /v1/agent/recommend_music:
+    post:
+      summary: Agent 模式自然语言接口
+      description: 只接受端侧原始 query；session_id 可选。服务端调用已配置模型生成 recommend_music Function Call，再进入统一 MusicIntent 执行器。session_id 不发送给模型，也不会被模型修改。
+      security:
+        - bearerAuth: []
+      parameters:
+        - {name: X-Session-ID, in: header, required: false, schema: {type: string}, description: 可选会话 ID；JSON 中的 session_id 优先}
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/FunctionQueryRequest"
+      responses:
+        "200":
+          description: 精简播放指令或无匹配结果
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HardwareFunctionResponse"
+        "400": {description: query 缺失，或误传结构化 operation}
+        "401": {description: API Key 无效}
+        "502": {description: Agent 模式意图模型不可用、超时或未返回合法 Function Call}
+  /v1/demo/chat:
+    post:
+      summary: Web Demo Agent / 工具模式接口
+      description: agent 模式接收 query 并由服务内部模型生成 FC；tool 模式只接收外部智能体已生成的 intent，不调用模型。单次模型配置只允许用于 agent 模式。
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/DemoChatRequest"
+      responses:
+        "200":
+          description: Agent 回复、结构化意图和播放信息
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DemoChatResponse"
+        "400": {description: 模式、自然语言或模型配置无效}
+        "401": {description: Agent API Key 无效}
+        "502": {description: 模型不可用、超时或没有返回合法 Function Call}
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+  schemas:
+    Facets:
+      type: object
+      additionalProperties: false
+      properties:
+        titles: {type: array, items: {type: string}}
+        artists: {type: array, items: {type: string}}
+        types: {type: array, items: {type: string}}
+        languages: {type: array, items: {type: string}}
+        genres: {type: array, items: {type: string}}
+        moods: {type: array, items: {type: string}}
+        scenes: {type: array, items: {type: string}}
+        tempos: {type: array, items: {type: string}}
+        vocal_genders: {type: array, items: {type: string}}
+        vocal_styles: {type: array, items: {type: string}}
+        eras: {type: array, items: {type: string}}
+        creators: {type: array, items: {type: string}}
+        regions: {type: array, items: {type: string}}
+        topics: {type: array, items: {type: string}}
+        generation_engines: {type: array, items: {type: string}}
+        creation_types: {type: array, items: {type: string}}
+        asset_statuses: {type: array, items: {type: string}}
+        usage_scopes: {type: array, items: {type: string}}
+        ranges:
+          type: object
+          additionalProperties:
+            type: object
+            properties:
+              min: {type: number}
+              max: {type: number}
+            additionalProperties: false
+        exclude_creators: {type: array, items: {type: string}}
+        exclude_tags: {type: array, items: {type: string}}
+    FunctionFilters:
+      type: object
+      additionalProperties: false
+      properties:
+        artists: {type: array, minItems: 1, uniqueItems: true, items: {type: string}}
+        types: {type: array, minItems: 1, uniqueItems: true, items: {type: string}}
+        languages: {type: array, minItems: 1, uniqueItems: true, items: {type: string}}
+        genres: {type: array, minItems: 1, uniqueItems: true, items: {type: string}}
+        moods: {type: array, minItems: 1, uniqueItems: true, items: {type: string}}
+        scenes: {type: array, minItems: 1, uniqueItems: true, items: {type: string}}
+        tempos: {type: array, minItems: 1, uniqueItems: true, items: {type: string}}
+        vocal_genders: {type: array, minItems: 1, uniqueItems: true, items: {type: string}}
+        vocal_styles: {type: array, minItems: 1, uniqueItems: true, items: {type: string}}
+        eras: {type: array, minItems: 1, uniqueItems: true, items: {type: string}}
+        regions: {type: array, minItems: 1, uniqueItems: true, items: {type: string}}
+        topics: {type: array, minItems: 1, uniqueItems: true, items: {type: string}}
+        lyric_keywords: {type: array, minItems: 1, uniqueItems: true, items: {type: string}, description: 歌词中至少包含一个关键词或短句}
+        ranges:
+          type: object
+          additionalProperties: false
+          properties:
+            duration_seconds: {$ref: "#/components/schemas/NumericRange"}
+            energy: {$ref: "#/components/schemas/NumericRange"}
+            valence: {$ref: "#/components/schemas/NumericRange"}
+            popularity: {$ref: "#/components/schemas/NumericRange"}
+            release_year: {$ref: "#/components/schemas/NumericRange"}
+    FunctionExcludeFilters:
+      type: object
+      additionalProperties: false
+      description: 按维度精确排除；不支持数值 ranges
+      properties:
+        artists: {type: array, minItems: 1, uniqueItems: true, items: {type: string}}
+        types: {type: array, minItems: 1, uniqueItems: true, items: {type: string}}
+        languages: {type: array, minItems: 1, uniqueItems: true, items: {type: string}}
+        genres: {type: array, minItems: 1, uniqueItems: true, items: {type: string}}
+        moods: {type: array, minItems: 1, uniqueItems: true, items: {type: string}}
+        scenes: {type: array, minItems: 1, uniqueItems: true, items: {type: string}}
+        tempos: {type: array, minItems: 1, uniqueItems: true, items: {type: string}}
+        vocal_genders: {type: array, minItems: 1, uniqueItems: true, items: {type: string}}
+        vocal_styles: {type: array, minItems: 1, uniqueItems: true, items: {type: string}}
+        eras: {type: array, minItems: 1, uniqueItems: true, items: {type: string}}
+        regions: {type: array, minItems: 1, uniqueItems: true, items: {type: string}}
+        topics: {type: array, minItems: 1, uniqueItems: true, items: {type: string}}
+        lyric_keywords: {type: array, minItems: 1, uniqueItems: true, items: {type: string}, description: 排除歌词中包含任一关键词或短句的歌曲}
+    NumericRange:
+      type: object
+      additionalProperties: false
+      properties:
+        min: {type: number}
+        max: {type: number}
+    FunctionConditionGroup:
+      type: object
+      additionalProperties: false
+      properties:
+        artists: {type: array, items: {type: string}, description: 演唱者或 AI 虚拟歌手}
+        types: {type: array, items: {type: string}, description: 歌曲主类型，例如儿歌}
+        languages: {type: array, items: {type: string}, description: 语种，例如中文、普通话、粤语、英语}
+        genres: {type: array, items: {type: string}, description: 曲风，例如民谣、流行、摇滚}
+        moods: {type: array, items: {type: string}, description: 情绪，例如快乐、治愈、伤感}
+        scenes: {type: array, items: {type: string}, description: 场景，例如通勤、运动、睡前}
+        tempos: {type: array, items: {type: string}, description: 速度，例如舒缓、中速、明快}
+        vocal_genders: {type: array, items: {type: string}, description: 演唱类型，例如男声、女声、童声、纯音乐}
+        vocal_styles: {type: array, items: {type: string}, description: 人声风格，例如清亮、柔和、力量}
+        eras: {type: array, items: {type: string}, description: 年代}
+        regions: {type: array, items: {type: string}, description: 地区或文化区域}
+        topics: {type: array, items: {type: string}, description: 内容主题}
+        lyric_keywords: {type: array, items: {type: string}, description: 歌词关键词或短句}
+    FunctionCallRequest:
+      type: object
+      additionalProperties: false
+      required: [operation]
+      properties:
+        operation:
+          type: string
+          enum: [recommend, replace, previous, next]
+          description: recommend=按条件推荐，有 title 时严格按歌名点播；replace/previous/next=播放导航
+        title:
+          type: string
+          description: 用户明确指定的完整歌名；填写时 operation 必须为 recommend
+        requirements:
+          allOf: [{$ref: "#/components/schemas/FunctionConditionGroup"}]
+          description: 必须满足的条件
+        exclusions:
+          allOf: [{$ref: "#/components/schemas/FunctionConditionGroup"}]
+          description: 明确不要、命中即排除的条件
+        preferences:
+          allOf: [{$ref: "#/components/schemas/FunctionConditionGroup"}]
+          description: 最好、优先、尽量满足的软偏好
+        session_id:
+          type: string
+          description: 可选；不传时 Agent 自动生成并在响应中返回。后续切歌复用该值
+        current_song_id:
+          type: string
+          description: 仅用于无状态恢复；正常连续调用只传 session_id
+        exclude_song_ids:
+          type: array
+          maxItems: 50
+          items: {type: string}
+          description: 明确拉黑歌曲，不是普通播放历史
+        reset_session:
+          type: boolean
+          default: false
+          description: 仅新会话首条请求或联调清理时使用
+    FunctionQueryRequest:
+      type: object
+      additionalProperties: false
+      required: [query]
+      properties:
+        query:
+          type: string
+          minLength: 1
+          maxLength: 500
+          description: Agent 模式的用户自然语言
+        session_id:
+          type: string
+          description: 可选；不传时服务自动生成。该值不发送给模型
+        current_song_id: {type: string, description: 仅用于无状态恢复}
+        exclude_song_ids: {type: array, maxItems: 50, items: {type: string}}
+        reset_session: {type: boolean, default: false}
+    DemoModelConfig:
+      type: object
+      additionalProperties: false
+      required: [base_url, model]
+      properties:
+        base_url:
+          type: string
+          format: uri
+          description: OpenAI Chat Completions 兼容服务的 HTTPS Base URL；可包含 /chat/completions
+        model:
+          type: string
+          description: 模型名；火山引擎方舟填写 Endpoint ID
+        api_key:
+          type: string
+          format: password
+          writeOnly: true
+          description: 只用于本次模型请求，不返回、不持久化
+        timeout_seconds: {type: number, minimum: 1, maximum: 60, default: 20}
+    DemoChatRequest:
+      type: object
+      additionalProperties: false
+      required: [mode]
+      properties:
+        mode:
+          type: string
+          enum: [agent, tool]
+          description: agent=自然语言进入完整音乐 Agent；tool=直接执行外部智能体生成的结构化 FC
+        query:
+          type: string
+          minLength: 1
+          maxLength: 500
+          description: mode=agent 时必填；mode=tool 时禁止传入
+        intent:
+          allOf: [{$ref: "#/components/schemas/FunctionSemanticIntent"}]
+          description: mode=tool 时必填；mode=agent 时禁止传入
+        session_id: {type: string, description: 首次可不传，后续切歌复用响应值}
+        reset_session: {type: boolean, default: false}
+        use_server_default:
+          type: boolean
+          default: true
+          description: 仅 mode=agent；true 使用服务器环境变量中的模型，false 时必须提供 model_config
+        model_config:
+          allOf: [{$ref: "#/components/schemas/DemoModelConfig"}]
+          description: 仅 mode=agent 可传；工具模式禁止携带模型配置
+    RecommendationRequest:
+      type: object
+      additionalProperties: false
+      required: [query]
+      properties:
+        query: {type: string, description: "用户完整原话，例如：推荐一首欢乐的中文女声歌曲"}
+        limit: {type: integer, minimum: 1, maximum: 50, default: 1}
+        strict: {type: boolean, default: true, description: "默认将自然语言识别出的明确条件作为必须满足的要求"}
+        filters: {$ref: "#/components/schemas/Facets"}
+        exclude_filters: {$ref: "#/components/schemas/Facets"}
+        preferences: {$ref: "#/components/schemas/Facets"}
+        discovery: {type: string, enum: [balanced, popular, niche], default: balanced}
+        diversity: {type: number, minimum: 0, maximum: 1, default: 0.65}
+        include_demo: {type: boolean, default: false, description: "是否将无音频的演示元数据加入推荐"}
+    HardwareFunctionResponse:
+      type: object
+      required: [status, action, message, song, session_id, intent_source, resolved_intent, playback]
+      properties:
+        status: {type: string, enum: [ok, no_match]}
+        action: {type: string, enum: [play_music, none]}
+        message: {type: string}
+        song:
+          nullable: true
+          allOf:
+            - $ref: "#/components/schemas/HardwareSong"
+        reason: {type: string}
+        session_id:
+          type: string
+          description: 实际使用的会话 ID；首次未传时由 Agent 生成，后续切歌复用
+        intent_source:
+          type: string
+          enum: [tool_structured, agent_llm_function_call]
+          description: 本次结构化意图的来源
+        resolved_intent:
+          nullable: true
+          allOf: [{$ref: "#/components/schemas/FunctionSemanticIntent"}]
+        reason_code:
+          type: string
+          enum: [context_required, stale_current_song, no_alternative, no_matching_song, entity_not_found]
+        expected_current_song_id:
+          type: string
+          description: "reason_code=stale_current_song 时，服务端记录的最新歌曲 id"
+        playback: {$ref: "#/components/schemas/PlaybackState"}
+    DemoChatResponse:
+      allOf:
+        - $ref: "#/components/schemas/HardwareFunctionResponse"
+        - type: object
+          required: [demo]
+          properties:
+            demo:
+              type: object
+              required: [mode, processor, model_called, using_server_default, function_call]
+              properties:
+                mode: {type: string, enum: [agent, tool]}
+                processor: {type: string, enum: [agent_llm, structured_executor]}
+                model_called: {type: boolean}
+                using_server_default: {type: boolean}
+                function_call:
+                  type: object
+                  properties:
+                    name: {type: string, enum: [recommend_music]}
+                    automatic: {type: boolean}
+                    injected_by: {type: string, enum: [music_agent, external_agent]}
+                    schema_url: {type: string}
+    FunctionSemanticIntent:
+      type: object
+      additionalProperties: false
+      required: [operation]
+      properties:
+        operation: {type: string, enum: [recommend, replace, previous, next]}
+        title: {type: string}
+        requirements: {$ref: "#/components/schemas/FunctionConditionGroup"}
+        exclusions: {$ref: "#/components/schemas/FunctionConditionGroup"}
+        preferences: {$ref: "#/components/schemas/FunctionConditionGroup"}
+    PlaybackState:
+      type: object
+      required: [operation, session_id, current_song_id, navigation_mode, catalog_position, catalog_size, history_position, history_size, has_previous, has_next, cycle_restarted, session_reset]
+      properties:
+        operation: {type: string, enum: [recommend, replace, previous, next]}
+        session_id: {type: string, nullable: true}
+        current_song_id: {type: string, nullable: true}
+        navigation_mode: {type: string, enum: [catalog_circular]}
+        catalog_position: {type: integer, minimum: 0, description: "当前歌曲在完整可播放曲库中的 1-based 位置；不在曲库时为 0"}
+        catalog_size: {type: integer, minimum: 0, description: "完整可播放曲库数量"}
+        history_position: {type: integer, minimum: 0, description: "兼容审计字段，不用于导航"}
+        history_size: {type: integer, minimum: 0, description: "兼容审计字段，不用于导航"}
+        has_previous: {type: boolean, description: "曲库中是否存在另一首可播放歌曲"}
+        has_next: {type: boolean, description: "曲库中是否存在另一首可播放歌曲"}
+        cycle_restarted: {type: boolean, description: "本次是否跨越完整曲库的首尾边界"}
+        selection_inherited: {type: boolean, deprecated: true, description: "兼容字段；当前固定为 false，筛选条件不会跨请求继承"}
+        session_reset: {type: boolean, description: "本次调用是否先清空了该 session_id 的旧状态"}
+    HardwareSong:
+      type: object
+      required: [id, title, artist, type, language, vocal_gender, duration_seconds, audio_url]
+      properties:
+        id: {type: string}
+        title: {type: string}
+        artist: {type: string, description: "AI 虚拟歌手或演唱主体"}
+        type: {type: string}
+        language: {type: string}
+        vocal_gender: {type: string}
+        duration_seconds: {type: integer}
+        audio_url: {type: string, format: uri, description: "短期签名地址；硬件播放器应直接拉取，支持 Range"}
+    DirectUploadMetadata:
+      type: object
+      additionalProperties: false
+      description: 调用方直接提供并对语义正确性负责；服务不调用模型推断。音频时长由服务解码探测，传入值会被覆盖。
+      required: [title, type, language, vocal_gender, ai_original, rights_confirmed]
+      properties:
+        id: {type: string, pattern: "^[A-Za-z0-9][A-Za-z0-9._-]{2,127}$", description: 可选；不传时根据文件名和标题生成}
+        title: {type: string, description: 歌名}
+        artist: {type: string, default: "AI虚拟歌手", description: AI 虚拟演唱主体}
+        type: {type: string, description: 主类型，例如民谣、欢乐、伤感或儿歌}
+        language: {type: string, enum: [普通话, 粤语, 闽南语, 客家语, 中文方言, 英语]}
+        vocal_gender: {type: string, enum: [男声, 女声, 中性声, 男女对唱, 多人合唱, 童声, 纯音乐]}
+        genres: {type: array, items: {type: string}, description: 可选曲风标签}
+        moods: {type: array, items: {type: string}, description: 可选情绪标签}
+        scenes: {type: array, items: {type: string}, description: 可选场景标签}
+        tempo: {type: string, description: 可选速度，例如舒缓、中速、明快}
+        vocal_style: {type: string, description: 可选人声风格}
+        topics: {type: array, items: {type: string}, description: 可选主题}
+        lyric_keywords: {type: array, items: {type: string}, description: 可选歌词关键词}
+        lyrics: {type: string, description: 可选完整歌词}
+        creator: {type: string, default: "用户上传项目"}
+        generation_engine: {type: string, description: 可选生成引擎，不知道时不传}
+        source_provider: {type: string, description: 可选来源追溯信息}
+        region: {type: string}
+        release_year: {type: integer}
+        energy: {type: integer, minimum: 0, maximum: 100}
+        valence: {type: integer, minimum: 0, maximum: 100}
+        popularity: {type: integer, minimum: 0, maximum: 100}
+        duration_seconds: {type: integer, readOnly: true, description: 由服务解码探测}
+        description: {type: string}
+        prompt_summary: {type: string}
+        generated_at: {type: string, format: date-time}
+        ai_original: {type: boolean, enum: [true], description: 确认该资产为 AI 原创}
+        rights_confirmed: {type: boolean, enum: [true], description: 确认上传方有权将该资产加入曲库}
+        usage_scope: {type: string, enum: [noncommercial, commercial], default: noncommercial}
+        rights_document_url: {type: string, format: uri}
+    CustomSongRequest:
+      type: object
+      additionalProperties: false
+      required:
+        - id
+        - title
+        - type
+        - language
+        - vocal_gender
+        - duration_seconds
+        - audio_url
+        - usage_scope
+      properties:
+        id: {type: string, pattern: "^[A-Za-z0-9][A-Za-z0-9._-]{2,127}$"}
+        title: {type: string}
+        artist: {type: string, default: "AI虚拟歌手", description: "AI 虚拟歌手或演唱主体；不要填写未入库明星名"}
+        type: {type: string, description: "歌曲主类型，例如民谣、欢乐、摇滚或儿歌"}
+        creator: {type: string, default: "用户上传项目", description: "可选 AI 创作项目名，不是明星名"}
+        generation_engine: {type: string, example: "Suno", description: "可选溯源信息，不知道可留空"}
+        language: {type: string, enum: [普通话, 粤语, 闽南语, 客家语, 中文方言, 英语]}
+        region: {type: string, default: 未标注}
+        release_year: {type: integer}
+        genres: {type: array, items: {type: string}, description: "可选；缺失时不会命中曲风过滤"}
+        moods: {type: array, items: {type: string}, description: "可选；缺失时不会命中情绪过滤"}
+        scenes: {type: array, items: {type: string}, description: "可选；缺失时不会命中场景过滤"}
+        tempo: {type: string}
+        energy: {type: integer, minimum: 0, maximum: 100, default: 50}
+        valence: {type: integer, minimum: 0, maximum: 100, default: 50}
+        popularity: {type: integer, minimum: 0, maximum: 100, default: 0}
+        vocal_gender: {type: string, enum: [男声, 女声, 中性声, 男女对唱, 多人合唱, 童声, 纯音乐]}
+        vocal_style: {type: string}
+        duration_seconds: {type: integer, minimum: 30, maximum: 1800}
+        topics: {type: array, items: {type: string}}
+        description: {type: string}
+        prompt_summary: {type: string}
+        source_provider: {type: string, example: "Suno", description: "可选溯源信息"}
+        audio_url: {type: string, format: uri}
+        cover_url: {type: string, format: uri}
+        lyrics: {type: string}
+        generated_at: {type: string, format: date-time}
+        usage_scope: {type: string, enum: [commercial, noncommercial]}
+        rights_confirmed: {type: boolean, description: "usage_scope=noncommercial 时必须为 true"}
+        commercial_use_confirmed: {type: boolean, description: "usage_scope=commercial 时必须为 true"}
+        rights_document_url: {type: string, format: uri}
+    AdmissionSelection:
+      type: object
+      additionalProperties: false
+      properties:
+        track_ids:
+          type: array
+          minItems: 1
+          uniqueItems: true
+          items: {type: string}
+          description: 不传时处理整个批次
+    AdmissionMetadata:
+      type: object
+      additionalProperties: false
+      description: AI 候选只是草稿；title、type、language、vocal_gender 需要人工确认，其余检索标签可选。常见英文候选会自动映射为中文标准值。
+      properties:
+        id: {type: string, pattern: "^[A-Za-z0-9][A-Za-z0-9._-]{2,127}$"}
+        title: {type: string}
+        artist: {type: string}
+        type: {type: string}
+        creator: {type: string}
+        generation_engine: {type: string, description: "可选溯源信息"}
+        language: {type: string, enum: [普通话, 粤语, 闽南语, 客家语, 中文方言, 英语]}
+        region: {type: string}
+        release_year: {type: integer}
+        genres: {type: array, items: {type: string}}
+        moods: {type: array, items: {type: string}}
+        scenes: {type: array, items: {type: string}}
+        tempo: {type: string}
+        energy: {type: integer, minimum: 0, maximum: 100}
+        valence: {type: integer, minimum: 0, maximum: 100}
+        popularity: {type: integer, minimum: 0, maximum: 100}
+        vocal_gender: {type: string, enum: [男声, 女声, 中性声, 男女对唱, 多人合唱, 童声, 纯音乐]}
+        vocal_style: {type: string}
+        duration_seconds: {type: integer, minimum: 30, maximum: 1800}
+        topics: {type: array, items: {type: string}}
+        lyric_keywords: {type: array, items: {type: string}, description: 审核辅助字段；正式检索以 lyrics 原文为准}
+        description: {type: string}
+        prompt_summary: {type: string}
+        source_provider: {type: string, description: "可选溯源信息"}
+        lyrics: {type: string}
+        generated_at: {type: string, format: date-time}
+        rights_document_url: {type: string, format: uri, nullable: true}
+        usage_scope: {type: string, enum: [noncommercial, commercial]}

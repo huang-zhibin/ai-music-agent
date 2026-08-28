@@ -1,0 +1,324 @@
+{
+  "type": "function",
+  "function": {
+    "name": "recommend_music",
+    "description": "用户想听歌、点播指定歌名、换一首、上一首或下一首时调用。把必须满足的条件放 requirements，明确不要的条件放 exclusions，最好或优先满足的条件放 preferences；语种使用各分组内的 languages，人声使用 vocal_genders，曲风使用 genres，情绪使用 moods。不要编造曲库歌曲，也不要补充用户没有表达的属性。明确指定歌名时使用 operation=recommend 和 title。这里只生成语义参数，不生成 session_id 或歌曲 ID。",
+    "parameters": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "operation": {
+          "type": "string",
+          "enum": [
+            "recommend",
+            "replace",
+            "previous",
+            "next"
+          ],
+          "description": "recommend=推荐歌曲；有 title 时严格按歌名点播；replace=换一首；previous=上一首；next=下一首"
+        },
+        "title": {
+          "type": "string",
+          "description": "用户明确指定的完整歌名。填写后 operation 必须是 recommend；曲库没有该歌时返回无匹配，不推荐替代歌曲"
+        },
+        "requirements": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "artists": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "演唱者或 AI 虚拟歌手名称；用户明确点名时填写。同一字段有多个值时表示任一值均可；不同字段之间必须同时满足。"
+            },
+            "types": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "歌曲主类型，例如儿歌；不要把情绪词全部塞入 type。同一字段有多个值时表示任一值均可；不同字段之间必须同时满足。"
+            },
+            "languages": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "语种，可用中文、普通话、粤语、闽南语、客家语、英语。同一字段有多个值时表示任一值均可；不同字段之间必须同时满足。"
+            },
+            "genres": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "曲风，例如民谣、流行、摇滚、古典音乐、爵士、原声。同一字段有多个值时表示任一值均可；不同字段之间必须同时满足。"
+            },
+            "moods": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "情绪，例如快乐、治愈、温暖、伤感、宁静、励志。同一字段有多个值时表示任一值均可；不同字段之间必须同时满足。"
+            },
+            "scenes": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "使用场景，例如通勤、开车、运动、学习、睡前、聚会。同一字段有多个值时表示任一值均可；不同字段之间必须同时满足。"
+            },
+            "tempos": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "速度，例如舒缓、中速、明快。同一字段有多个值时表示任一值均可；不同字段之间必须同时满足。"
+            },
+            "vocal_genders": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "演唱类型：男声、女声、中性声、男女对唱、多人合唱、童声或纯音乐。同一字段有多个值时表示任一值均可；不同字段之间必须同时满足。"
+            },
+            "vocal_styles": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "人声风格，例如气声、清亮、柔和、自然、俏皮、力量、空灵。同一字段有多个值时表示任一值均可；不同字段之间必须同时满足。"
+            },
+            "eras": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "年代，例如1990年代、2020年代。同一字段有多个值时表示任一值均可；不同字段之间必须同时满足。"
+            },
+            "regions": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "地区或文化区域。同一字段有多个值时表示任一值均可；不同字段之间必须同时满足。"
+            },
+            "topics": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "内容主题，例如成长、友情、旅行。同一字段有多个值时表示任一值均可；不同字段之间必须同时满足。"
+            },
+            "lyric_keywords": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "用户明确提到的歌词片段或关键词，例如售票口、daylight；用于匹配歌曲歌词内容。同一字段有多个值时表示任一值均可；不同字段之间必须同时满足。"
+            }
+          },
+          "description": "用户明确要求、歌曲必须满足的条件"
+        },
+        "exclusions": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "artists": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "演唱者或 AI 虚拟歌手名称；用户明确点名时填写。同一字段有多个值时表示任一值均可；不同字段之间必须同时满足。"
+            },
+            "types": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "歌曲主类型，例如儿歌；不要把情绪词全部塞入 type。同一字段有多个值时表示任一值均可；不同字段之间必须同时满足。"
+            },
+            "languages": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "语种，可用中文、普通话、粤语、闽南语、客家语、英语。同一字段有多个值时表示任一值均可；不同字段之间必须同时满足。"
+            },
+            "genres": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "曲风，例如民谣、流行、摇滚、古典音乐、爵士、原声。同一字段有多个值时表示任一值均可；不同字段之间必须同时满足。"
+            },
+            "moods": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "情绪，例如快乐、治愈、温暖、伤感、宁静、励志。同一字段有多个值时表示任一值均可；不同字段之间必须同时满足。"
+            },
+            "scenes": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "使用场景，例如通勤、开车、运动、学习、睡前、聚会。同一字段有多个值时表示任一值均可；不同字段之间必须同时满足。"
+            },
+            "tempos": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "速度，例如舒缓、中速、明快。同一字段有多个值时表示任一值均可；不同字段之间必须同时满足。"
+            },
+            "vocal_genders": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "演唱类型：男声、女声、中性声、男女对唱、多人合唱、童声或纯音乐。同一字段有多个值时表示任一值均可；不同字段之间必须同时满足。"
+            },
+            "vocal_styles": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "人声风格，例如气声、清亮、柔和、自然、俏皮、力量、空灵。同一字段有多个值时表示任一值均可；不同字段之间必须同时满足。"
+            },
+            "eras": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "年代，例如1990年代、2020年代。同一字段有多个值时表示任一值均可；不同字段之间必须同时满足。"
+            },
+            "regions": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "地区或文化区域。同一字段有多个值时表示任一值均可；不同字段之间必须同时满足。"
+            },
+            "topics": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "内容主题，例如成长、友情、旅行。同一字段有多个值时表示任一值均可；不同字段之间必须同时满足。"
+            },
+            "lyric_keywords": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "用户明确提到的歌词片段或关键词，例如售票口、daylight；用于匹配歌曲歌词内容。同一字段有多个值时表示任一值均可；不同字段之间必须同时满足。"
+            }
+          },
+          "description": "用户明确不要的条件，命中即排除"
+        },
+        "preferences": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "artists": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "演唱者或 AI 虚拟歌手名称；用户明确点名时填写。同一字段有多个值时表示任一值均可；不同字段之间必须同时满足。"
+            },
+            "types": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "歌曲主类型，例如儿歌；不要把情绪词全部塞入 type。同一字段有多个值时表示任一值均可；不同字段之间必须同时满足。"
+            },
+            "languages": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "语种，可用中文、普通话、粤语、闽南语、客家语、英语。同一字段有多个值时表示任一值均可；不同字段之间必须同时满足。"
+            },
+            "genres": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "曲风，例如民谣、流行、摇滚、古典音乐、爵士、原声。同一字段有多个值时表示任一值均可；不同字段之间必须同时满足。"
+            },
+            "moods": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "情绪，例如快乐、治愈、温暖、伤感、宁静、励志。同一字段有多个值时表示任一值均可；不同字段之间必须同时满足。"
+            },
+            "scenes": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "使用场景，例如通勤、开车、运动、学习、睡前、聚会。同一字段有多个值时表示任一值均可；不同字段之间必须同时满足。"
+            },
+            "tempos": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "速度，例如舒缓、中速、明快。同一字段有多个值时表示任一值均可；不同字段之间必须同时满足。"
+            },
+            "vocal_genders": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "演唱类型：男声、女声、中性声、男女对唱、多人合唱、童声或纯音乐。同一字段有多个值时表示任一值均可；不同字段之间必须同时满足。"
+            },
+            "vocal_styles": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "人声风格，例如气声、清亮、柔和、自然、俏皮、力量、空灵。同一字段有多个值时表示任一值均可；不同字段之间必须同时满足。"
+            },
+            "eras": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "年代，例如1990年代、2020年代。同一字段有多个值时表示任一值均可；不同字段之间必须同时满足。"
+            },
+            "regions": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "地区或文化区域。同一字段有多个值时表示任一值均可；不同字段之间必须同时满足。"
+            },
+            "topics": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "内容主题，例如成长、友情、旅行。同一字段有多个值时表示任一值均可；不同字段之间必须同时满足。"
+            },
+            "lyric_keywords": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "用户明确提到的歌词片段或关键词，例如售票口、daylight；用于匹配歌曲歌词内容。同一字段有多个值时表示任一值均可；不同字段之间必须同时满足。"
+            }
+          },
+          "description": "用户使用最好、优先、尽量等表达的软偏好，只影响排序"
+        }
+      },
+      "required": [
+        "operation"
+      ]
+    }
+  }
+}
